@@ -20,11 +20,11 @@ Depois de instalado, o jogo abre em tela cheia pelo ícone do cachorrinho e func
 
 ## Privacidade
 
-Nada é coletado nem enviado. Não há cadastro, anúncios nem rastreadores.
+Nada é coletado nem enviado. Não há cadastro, anúncios nem rastreadores, e a página pede aos buscadores que não a listem.
 
 ## Como este repositório funciona
 
-Os arquivos daqui são o próprio site: o GitHub Pages serve a pasta raiz do ramo `main`.
+Os arquivos daqui são o próprio site. O que está no ar é o ramo `gh-pages`, que o GitHub Pages publica sozinho; ele é mantido sempre igual ao `main`.
 O arquivo `sw.js` é gerado na montagem e guarda o jogo no aparelho, para ele funcionar sem internet.
 
 Créditos em [CREDITOS.md](CREDITOS.md).
