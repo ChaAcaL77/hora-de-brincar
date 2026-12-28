@@ -1,0 +1,22 @@
+{
+  "name": "Hora de brincar",
+  "short_name": "Brincar",
+  "description": "Joguinhos de tocar, pintar e fazer música para crianças pequenas. Sem texto para a criança, sem anúncios, sem cadastro.",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "any",
+  "background_color": "#BFE6F5",
+  "theme_color": "#BFE6F5",
+  "categories": ["kids", "games", "education"],
+  "icons": [
+    { "src": "icones/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icones/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icones/icone-mascara-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icones/icone-mascara-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

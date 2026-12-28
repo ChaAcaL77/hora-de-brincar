@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Hora de brincar</title>
+<meta name="claude:search" content="Coleção de seis joguinhos para crianças pequenas, de 2 a 3 anos, sem nada para ler. Tem livro de colorir com 22 figuras (cachorrinho, bichos e objetos) em que o dedo só pinta por dentro e uma voz dá os parabéns no final, xilofone com cantigas, balões para estourar, presentes que escondem bichos, achar o bicho igual e fogos de artifício. Tudo responde ao toque com som, sem derrota.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#BFE6F5">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Brincar">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icones/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icones/icone-192.png">
+<style>
+/* Mundo único (sem tema escuro): recortes de papel sobre um céu claro.
+   Layout: uma tela só, sem texto. Início com seis quadros; cada jogo ocupa a tela inteira. */
+:root{
+  color-scheme: light;
+  --sky:#BFE6F5;
+  --paper:#FFFDF7;
+  --ink:#22304A;
+  --sun:#FFC83D;
+  --berry:#F0506E;
+  --night:#141A30;
+  --edge:4px solid var(--ink);
+  --drop:0 6px 0 var(--ink);
+}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{
+  background:var(--sky);color:var(--ink);overflow:hidden;
+  font-family:system-ui,sans-serif;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
+  -webkit-tap-highlight-color:transparent;touch-action:none;
+}
+button{font:inherit;color:inherit;cursor:pointer;padding:0;touch-action:none}
+button:focus-visible{outline:5px solid var(--berry);outline-offset:3px}
+[hidden]{display:none!important}
+.screen{height:100%;display:flex;flex-direction:column;gap:12px;padding:16px;max-width:1000px;margin:0 auto}
+.hit{transform:translateY(5px) scale(.96)!important;box-shadow:0 1px 0 var(--ink)!important}
+
+/* ---------- Início ---------- */
+.tiles{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);gap:16px;padding-bottom:6px}
+@media (orientation:landscape){.tiles{grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr}}
+.tile{
+  container-type:size;background:var(--c);border:var(--edge);border-radius:28px;box-shadow:var(--drop);
+  display:grid;place-items:center;transition:transform .1s, box-shadow .1s;
+}
+.tile:nth-child(odd){transform:rotate(-1deg)} .tile:nth-child(even){transform:rotate(1deg)}
+.tile span{font-size:min(60cqh,56cqw);line-height:1;pointer-events:none}
+
+/* ---------- Cantinho do adulto: instalar no celular ---------- */
+.grown{flex:none;display:flex;align-items:center;justify-content:flex-end;gap:8px;height:44px;margin-top:-2px}
+#install{position:relative;width:44px;height:44px;border-radius:50%;background:var(--paper);border:3px solid var(--ink);display:grid;place-items:center;opacity:.85}
+#install svg{width:24px;height:24px;pointer-events:none}
+#install .ring{position:absolute;inset:-7px;width:auto;height:auto;transform:rotate(-90deg)}
+#install .ring circle{fill:none;stroke:var(--berry);stroke-width:4;stroke-linecap:round;stroke-dasharray:132;stroke-dashoffset:132;transition:stroke-dashoffset .12s}
+#install.holding{opacity:1}
+#install.holding .ring circle{stroke-dashoffset:0;transition:stroke-dashoffset .7s linear}
+.tip{font-size:12px;line-height:1.2;background:var(--paper);border:2px solid var(--ink);border-radius:10px;padding:4px 9px}
+.howto{position:fixed;inset:0;z-index:5;background:rgba(34,48,74,.45);display:grid;place-items:center;padding:20px}
+.howto .card{max-width:340px;background:var(--paper);border:var(--edge);border-radius:22px;box-shadow:var(--drop);padding:16px 18px;font-size:15px;line-height:1.45}
+.howto ol{margin:10px 0 8px;padding-left:22px}
+.howto li{margin:6px 0}
+.howto li svg{width:20px;height:20px;vertical-align:-4px}
+.howto .fine{font-size:12px;opacity:.75}
+#howok{display:block;margin:12px 0 0 auto;min-width:96px;min-height:44px;padding:0 16px;border-radius:14px;background:var(--sun);border:3px solid var(--ink);font-weight:600}
+
+/* ---------- Moldura do jogo ---------- */
+.bar{flex:none;display:flex}
+#back{width:52px;height:52px;border-radius:50%;background:var(--paper);border:var(--edge);box-shadow:0 4px 0 var(--ink);display:grid;place-items:center}
+#back svg{width:28px;height:28px}
+#root{flex:1;min-height:0;position:relative;display:flex;flex-direction:column;gap:12px}
+
+/* ---------- Bandinha ---------- */
+.songs,.pads{display:flex;gap:12px;justify-content:center;flex:none}
+.song,.pad{background:var(--paper);border:var(--edge);box-shadow:var(--drop);display:grid;place-items:center;line-height:1;transition:transform .1s, box-shadow .1s, background .2s}
+.song{width:min(19vw,14vh,110px);height:min(19vw,14vh,110px);border-radius:50%;font-size:min(10vw,8vh,56px)}
+.pad{flex:1;max-width:220px;height:min(15vh,120px);border-radius:26px;font-size:min(12vw,9vh,68px)}
+.song.on{background:var(--sun);animation:sway .84s ease-in-out infinite}
+.xylo{flex:1;min-height:0;display:flex;gap:9px;align-items:center;justify-content:center;padding-bottom:6px}
+.xbar{position:relative;flex:1;min-width:0;min-height:0;background:var(--c);border:var(--edge);border-radius:18px;box-shadow:var(--drop);transition:transform .08s, box-shadow .08s, filter .12s}
+.xbar.hit{filter:brightness(1.25) saturate(1.2)}
+@media (orientation:portrait){.xylo{flex-direction:column}.xbar{width:calc(100% - var(--i) * 5.5%)}}
+@media (orientation:landscape){.xbar{height:calc(100% - var(--i) * 6%)}}
+
+/* ---------- Balões ---------- */
+.air{flex:1;position:relative;overflow:hidden;border-radius:24px}
+.balloon{--s:min(32vw,24vh,170px);position:absolute;top:100%;width:var(--s);height:calc(var(--s) * 1.15);background:none;border:0;animation:rise linear forwards}
+.balloon svg{width:100%;height:100%;overflow:visible;pointer-events:none;transition:transform .2s, opacity .2s}
+.balloon.pop{pointer-events:none}
+.balloon.pop svg{transform:scale(1.6);opacity:0}
+
+/* ---------- Presentes e Igual ---------- */
+.row{flex:1;min-height:0;display:flex;gap:16px;padding-bottom:6px}
+@media (orientation:portrait){.row{flex-direction:column}}
+.card{
+  flex:1;min-width:0;min-height:0;container-type:size;
+  background:var(--paper);border:var(--edge);border-radius:30px;box-shadow:var(--drop);
+  display:grid;place-items:center;transition:transform .12s, box-shadow .12s, opacity .3s, background .3s;
+  animation:pop .35s cubic-bezier(.3,1.5,.5,1) backwards;
+}
+.card span{font-size:min(70cqh,60cqw);line-height:1;pointer-events:none}
+.card.open,.card.yes{background:var(--sun)}
+.card.open span{animation:jump .6s cubic-bezier(.3,1.6,.5,1)}
+.card.yes{animation:cheer .9s ease-in-out}
+.card.no{opacity:.35;animation:wobble .5s}
+.goal{flex:none;align-self:center;container-type:size;width:min(46vw,26vh,220px);height:min(46vw,26vh,220px);background:var(--sun);border:var(--edge);border-radius:50%;box-shadow:var(--drop);display:grid;place-items:center}
+.goal span{font-size:62cqw;line-height:1}
+.goal.yes{animation:cheer .9s ease-in-out}
+
+/* ---------- Folha (Pintar e Fogos) ---------- */
+.sheet{flex:1;min-height:0;position:relative;border:var(--edge);border-radius:24px;overflow:hidden;background:var(--paper)}
+.sheet.night{background:var(--night)}
+.sheet canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+
+/* ---------- Pintar ----------
+   As miniaturas moram na barra, ao lado do botão de início, para a folha ficar com a altura toda.
+   Em pé: folha em cima e tintas embaixo. Deitado: folha à esquerda e tintas à direita. */
+.strip,.easel{--leaf:#D9F5C5}
+.bar.picking{align-items:center}
+.strip{
+  --t:clamp(52px,14vmin,72px);
+  flex:1;min-width:0;margin-left:12px;padding:6px 4px;display:flex;gap:8px;position:relative;
+  overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior:contain;
+  touch-action:pan-x;scrollbar-width:none;
+}
+.strip::-webkit-scrollbar{display:none}
+.thumb{
+  flex:none;width:var(--t);height:var(--t);border-radius:16px;background:var(--leaf);border:var(--edge);box-shadow:0 4px 0 var(--ink);
+  scroll-snap-align:center;touch-action:pan-x;transition:transform .1s, box-shadow .1s, background .2s;
+}
+.thumb.blank{background:var(--paper)}
+.thumb.sel{background:var(--sun)}
+.thumb canvas{display:block;width:100%;height:100%;pointer-events:none}
+.thumb:focus-visible{outline-offset:-5px}
+
+.easel{
+  --b:clamp(44px,min(10.5vh,(100vw - 62px) / 4),68px);
+  --star:clamp(56px,15vmin,80px);
+  --nx:clamp(72px,21vmin,112px);
+  flex:1;min-height:0;display:flex;flex-direction:column;gap:12px;
+}
+.easel .sheet{min-width:0;transition:background .2s}
+.easel .sheet.pic{background:var(--leaf)}
+.art{position:absolute;inset:0}
+.art .base,.art .lines{pointer-events:none}
+.art.arrive{animation:arrive .3s cubic-bezier(.3,1.4,.5,1)}
+.art.hop{animation:hop .9s ease-in-out}
+.caption{
+  position:absolute;left:8px;top:8px;max-width:calc(100% - var(--star) - 28px);padding:5px 10px;
+  background:var(--paper);border:2px solid var(--ink);border-radius:12px;font-size:12px;font-weight:500;line-height:1.25;pointer-events:none;
+}
+.star{
+  position:absolute;top:8px;right:8px;width:var(--star);height:var(--star);border-radius:50%;
+  background:var(--paper);border:var(--edge);box-shadow:0 4px 0 var(--ink);transition:transform .1s, box-shadow .1s;
+}
+.star svg{position:absolute;left:7%;top:5%;width:86%;height:86%;overflow:visible;pointer-events:none}
+.star path{fill:#fff;stroke:var(--ink);stroke-width:4;stroke-linejoin:round}
+.star .gold{clip-path:inset(calc(100% - var(--fill,0%)) -10% -10% -10%);transition:clip-path .35s}
+.star .gold path{fill:var(--sun)}
+.star.can{animation:throb 1.1s ease-in-out infinite}
+.star.full{animation:twirl .6s cubic-bezier(.3,1.5,.5,1)}
+.next{
+  position:absolute;right:10px;bottom:14px;width:var(--nx);height:var(--nx);border-radius:50%;
+  background:var(--sun);border:var(--edge);box-shadow:var(--drop);display:grid;place-items:center;
+  transition:box-shadow .1s;animation:throb .9s ease-in-out infinite;
+}
+.next svg{width:58%;height:58%;pointer-events:none}
+.star:focus-visible,.next:focus-visible{outline-offset:0}
+.paints{flex:none;display:grid;grid-template-columns:repeat(4,var(--b));gap:10px;justify-content:center;align-content:center;padding-bottom:6px}
+.paint{
+  width:var(--b);height:var(--b);border-radius:50%;background:var(--c);border:var(--edge);box-shadow:0 4px 0 var(--ink);
+  display:grid;place-items:center;font-size:calc(var(--b) * .46);line-height:1;transition:transform .1s, box-shadow .1s;
+}
+.paint.sel{transform:scale(1.1)}
+.paint.sel::after{content:"";width:36%;height:36%;border-radius:50%;background:var(--paper);border:3px solid var(--ink)}
+@media (orientation:portrait) and (min-width:600px){
+  .easel{--b:clamp(44px,9.5vw,84px)}
+  .paints{grid-template-columns:repeat(8,var(--b))}
+}
+@media (orientation:landscape){
+  .easel{flex-direction:row;--b:clamp(44px,(100vh - 152px) / 4,84px)}
+  .paints{grid-template-columns:repeat(2,var(--b))}
+  @supports (height:1dvh){.easel{--b:clamp(44px,(100dvh - 152px) / 4,84px)}}
+}
+
+.bit{position:fixed;top:-30px;width:18px;height:18px;border:3px solid var(--ink);pointer-events:none;animation:fall linear forwards;z-index:5}
+
+@keyframes sway{50%{transform:rotate(8deg) scale(1.06)}}
+@keyframes rise{to{transform:translateY(calc(-100vh - 100%))}}
+@keyframes pop{from{transform:scale(.85)}}
+@keyframes jump{from{transform:scale(.2) rotate(-20deg)}}
+@keyframes wobble{20%{transform:translateX(-10px) rotate(-2deg)}50%{transform:translateX(9px) rotate(2deg)}80%{transform:translateX(-5px)}}
+@keyframes cheer{25%{transform:scale(1.06) rotate(-3deg)}50%{transform:scale(1.08) rotate(3deg)}75%{transform:scale(1.05) rotate(-2deg)}}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+@keyframes arrive{from{transform:scale(.86);opacity:.3}}
+@keyframes hop{18%{transform:translateY(-7%) scale(1.05)}36%{transform:scale(1.03,.97)}54%{transform:translateY(-4%) scale(1.03)}72%{transform:scale(1.01,.99)}}
+@keyframes throb{50%{transform:scale(1.12)}}
+@keyframes twirl{from{transform:rotate(-200deg) scale(.6)}}
+@media (prefers-reduced-motion:reduce){
+  .song.on,.card,.card.open span,.card.yes,.card.no,.goal.yes,.art.arrive,.art.hop,.star.can,.star.full,.next{animation:none}
+  .star .gold{transition:none}
+  .bit{display:none}
+}
+</style>
+</head>
+<body>
+
+<main class="screen" id="home">
+  <div class="tiles" id="tiles"></div>
+  <!-- Cantinho do adulto: só aparece no site próprio (fora do Claude) e enquanto o jogo ainda não foi instalado. -->
+  <div class="grown" id="grown" hidden>
+    <span class="tip" id="installtip" role="status" hidden>Segure para instalar</span>
+    <button id="install" aria-label="Instalar no celular (segure o botão)">
+      <svg class="ring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M12 7.5v7M9 12l3 3 3-3"/></svg>
+    </button>
+  </div>
+  <div class="howto" id="howto" hidden>
+    <div class="card" role="dialog" aria-modal="true" aria-labelledby="howtitle">
+      <p id="howtitle"><b>Instalar no iPhone ou iPad</b></p>
+      <ol>
+        <li>No Safari, toque em <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3.5M8 7l4-4 4 4"/><path d="M7 10.5H6a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 6 20.5h12a1.5 1.5 0 0 0 1.5-1.5v-7A1.5 1.5 0 0 0 18 10.5h-1"/></svg> <b>Compartilhar</b>.</li>
+        <li>Escolha <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M12 8.5v7M8.5 12h7"/></svg> <b>Adicionar à Tela de Início</b>.</li>
+      </ol>
+      <p class="fine">Se a opção não aparecer, abra esta página no Safari.</p>
+      <button id="howok">Entendi</button>
+    </div>
+  </div>
+</main>
+
+<main class="screen" id="game" hidden>
+  <div class="bar">
+    <button id="back" aria-label="Voltar ao início">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M6 10v10h12V10"/></svg>
+    </button>
+  </div>
+  <div id="root"></div>
+</main>
+
+<!-- Figuras para colorir. Se um destes arquivos faltar, o jogo usa três figuras de reserva. -->
+<script src="formas-animais.js"></script>
+<script src="formas-objetos.js"></script>
+<script>
+"use strict";
+/* =====================================================================
+   Som (tudo sintetizado, não depende de voz nem de arquivos)
+   ===================================================================== */
+let ac = null, noiseBuf = null;
+function wake(){
+  try{
+    if(!ac){
+      const C = window.AudioContext || window.webkitAudioContext; if(!C) return;
+      ac = new C();
+      try{ if(navigator.audioSession) navigator.audioSession.type = 'playback'; }catch(e){}   // iPhone: toca mesmo com a chave lateral no silencioso
+      noiseBuf = ac.createBuffer(1, ac.sampleRate * 0.4, ac.sampleRate);
+      const d = noiseBuf.getChannelData(0);
+      for(let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    }
+    if(ac.state === 'suspended') ac.resume();
+  }catch(e){}
+}
+function env(g, t, peak, dur){
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(peak, t + 0.008);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+}
+function osc(type, freq, peak, dur, slideTo, delay){
+  if(!ac) return;
+  try{
+    const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + (delay || 0);
+    o.type = type; o.frequency.setValueAtTime(freq, t);
+    if(slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t + dur * 0.7);
+    env(g, t, peak, dur);
+    o.connect(g).connect(ac.destination); o.start(t); o.stop(t + dur + 0.05);
+  }catch(e){}
+}
+function noise(peak, dur, filterType, freq){
+  if(!ac) return;
+  try{
+    const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(), t = ac.currentTime;
+    s.buffer = noiseBuf; f.type = filterType; f.frequency.value = freq;
+    env(g, t, peak, dur);
+    s.connect(f).connect(g).connect(ac.destination); s.start(t); s.stop(t + dur + 0.05);
+  }catch(e){}
+}
+const hz = m => 440 * Math.pow(2, (m - 69) / 12);
+function note(m, delay){
+  const f = hz(m);
+  osc('sine', f, 0.38, 0.9, 0, delay);
+  osc('triangle', f * 2, 0.12, 0.35, 0, delay);
+  osc('sine', f * 4, 0.06, 0.12, 0, delay);
+}
+const PENTA = [60,62,64,67,69,72,74,76];
+const sfx = {
+  drum(){ osc('sine', 160, 0.9, 0.35, 45); noise(0.25, 0.08, 'lowpass', 900); },
+  bell(){ osc('sine', 1568, 0.3, 1.2); osc('sine', 2349, 0.16, 0.9); osc('sine', 3136, 0.08, 0.5); },
+  clap(){ noise(0.6, 0.13, 'bandpass', 1500); setTimeout(() => noise(0.45, 0.16, 'bandpass', 1300), 22); },
+  pop(){ noise(0.5, 0.07, 'highpass', 1200); osc('sine', 300, 0.4, 0.12, 900); },
+  yes(){ [60,64,67,72].forEach((m, i) => note(m, i * 0.11)); },
+  no(){ osc('sine', 330, 0.2, 0.18); osc('sine', 262, 0.2, 0.25, 0, 0.16); },
+  boom(){ osc('sine', 120, 0.7, 0.5, 40); noise(0.35, 0.3, 'lowpass', 2500); },
+  surprise(){ const b = PENTA[Math.floor(Math.random() * 4)]; [0,4,7].forEach((d, i) => note(b + d, i * 0.09)); }
+};
+
+/* =====================================================================
+   Voz: 1) falas gravadas (arquivos voz/<chave>.mp3): iguais em qualquer aparelho, instalado ou não, com ou sem internet;
+        2) se a gravação faltar: a voz do Claude, quando o artefato oferece; 3) a voz em português do navegador; 4) silêncio.
+   Nunca dá erro nem trava a brincadeira: sem voz, a festa segue só com música e confete.
+   ===================================================================== */
+let tts = null, touched = false, sayId = 0, clipNow = null;
+const clips = new Map();   // chave -> promessa do áudio já decodificado (só as últimas ficam na memória)
+try{
+  /* Pedido feito uma vez só, sem esperar: a resposta pode demorar e pode ser "não tem" (null). */
+  const c = window.claude;
+  if(c && typeof c.use === 'function') Promise.resolve(c.use('tts')).then(t => { if(t && typeof t.speak === 'function') tts = t; }, () => {});
+}catch(e){}
+try{ if(window.speechSynthesis) window.speechSynthesis.getVoices(); }catch(e){}   // acorda a lista de vozes do navegador
+['pointerdown','keydown'].forEach(t => addEventListener(t, () => { touched = true; }, true));
+function loadClip(key){   // busca e decodifica uma gravação; devolve null (sem erro) se ela não existir ou não houver rede
+  if(!ac || !key) return Promise.resolve(null);
+  let p = clips.get(key);
+  if(p){ clips.delete(key); clips.set(key, p); return p; }   // usada agora: volta para o fim da fila
+  p = fetch('voz/' + key + '.mp3')
+    .then(r => r.ok ? r.arrayBuffer() : null)
+    .then(b => b ? new Promise(done => {   // com retorno de chamada: funciona também nos Safari antigos
+      try{ const q = ac.decodeAudioData(b, done, () => done(null)); if(q && typeof q.catch === 'function') q.catch(() => done(null)); }catch(e){ done(null); }
+    }) : null)
+    .catch(() => null);
+  clips.set(key, p);
+  p.then(buf => { if(!buf && clips.get(key) === p) clips.delete(key); });   // falhou: tenta de novo na próxima vez
+  if(clips.size > 10) clips.delete(clips.keys().next().value);
+  return p;
+}
+function stopClip(){ const s = clipNow; clipNow = null; if(s){ try{ s.onended = null; s.stop(); }catch(e){} } }
+function playClip(buf){
+  stopClip();
+  try{
+    const s = ac.createBufferSource(), g = ac.createGain();
+    s.buffer = buf; g.gain.value = 1;
+    s.connect(g).connect(ac.destination); s.start();
+    clipNow = s; s.onended = () => { if(clipNow === s) clipNow = null; };
+    return true;
+  }catch(e){ return false; }
+}
+function ptVoice(){
+  try{
+    const all = window.speechSynthesis.getVoices() || [];
+    return all.find(v => /^pt[-_]br/i.test(v.lang)) || all.find(v => /^pt/i.test(v.lang)) || null;
+  }catch(e){ return null; }
+}
+function speak(text, id){   // reserva para quando não há gravação: voz do Claude (no artefato) ou voz em português do navegador
+  try{
+    if(tts){
+      const p = tts.speak(text, { language:'pt-BR', rate:0.9 });
+      if(p && typeof p.catch === 'function') p.catch(() => {});   // ocupada, sem permissão, no limite: fica quieta
+      return;
+    }
+    const synth = window.speechSynthesis, U = window.SpeechSynthesisUtterance, voice = synth && U && ptVoice();
+    if(!voice) return;
+    const u = new U(text);
+    u.voice = voice; u.lang = voice.lang || 'pt-BR'; u.rate = 0.9;
+    if(synth.speaking || synth.pending){
+      synth.cancel();
+      setTimeout(() => { if(id === sayId) try{ synth.speak(u); }catch(e){} }, 60);
+    } else synth.speak(u);
+  }catch(e){}
+}
+function unspeak(){
+  try{ if(tts && typeof tts.stop === 'function'){ const p = tts.stop(); if(p && typeof p.catch === 'function') p.catch(() => {}); } }catch(e){}
+  try{ const s = window.speechSynthesis; if(s && (s.speaking || s.pending)) s.cancel(); }catch(e){}
+}
+/* Fala uma frase; a frase nova toma o lugar da que estava sendo dita.
+   key = nome da gravação (voz/<key>.mp3); spare = gravação genérica para figuras que não têm a sua. */
+function say(text, key, spare){
+  const id = ++sayId;
+  if(!touched) return;
+  stopClip();
+  if(!key || !ac){ speak(text, id); return; }
+  loadClip(key).then(buf => buf || (spare ? loadClip(spare) : null)).then(buf => {
+    if(id !== sayId) return;   // já pediram outra fala, ou silêncio
+    if(buf && playClip(buf)) unspeak(); else speak(text, id);
+  });
+}
+function hush(){ sayId++; stopClip(); unspeak(); }
+
+/* =====================================================================
+   Utilidades
+   ===================================================================== */
+const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+function sample(arr, k){
+  const a = arr.slice();
+  for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a.slice(0, k);
+}
+const BRIGHT = ['#E8453C','#FF8A2B','#FFC83D','#3DB67A','#1FB5A8','#2F7BE8','#8B55D9','#FF7FB2'];
+const BICHOS = ['🐶','🐱','🐮','🐷','🦆','🐔','🐸','🐑','🐴','🦁','🐵','🐟','🐘','🦋','🐰','🐻'];
+const FRUTAS = ['🍎','🍌','🍓','🍊','🍇','🍉'];
+function flash(el, ms){
+  el.classList.add('hit');
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.classList.remove('hit'), ms || 160);
+}
+function confetti(n){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  for(let i = 0; i < n; i++){
+    const b = document.createElement('i');
+    b.className = 'bit';
+    b.style.left = (Math.random() * 100) + 'vw';
+    b.style.background = pick(BRIGHT);
+    b.style.borderRadius = Math.random() < .5 ? '50%' : '4px';
+    b.style.animationDuration = (1.4 + Math.random() * 1.4) + 's';
+    b.style.animationDelay = (Math.random() * .3) + 's';
+    document.body.appendChild(b);
+    setTimeout(() => b.remove(), 3500);
+  }
+}
+/* Toque em botão: responde no primeiro contato e também no teclado. */
+function press(el, fn){
+  el.addEventListener('pointerdown', e => { e.preventDefault(); wake(); fn(e); });
+  el.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); wake(); fn(e); } });
+}
+function fitCanvas(cv){
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const w = Math.max(1, Math.round(cv.clientWidth * dpr)), h = Math.max(1, Math.round(cv.clientHeight * dpr));
+  if(cv.width === w && cv.height === h) return dpr;
+  const keep = document.createElement('canvas'); keep.width = cv.width; keep.height = cv.height;
+  if(cv.width && cv.height) keep.getContext('2d').drawImage(cv, 0, 0);
+  cv.width = w; cv.height = h;
+  if(keep.width && keep.height) cv.getContext('2d').drawImage(keep, 0, 0, w, h);
+  return dpr;
+}
+
+/* =====================================================================
+   Jogos: cada um recebe (root, ctx) e usa ctx.later / ctx.every / ctx.onStop
+   ===================================================================== */
+const GAMES = {};
+
+/* ---------- 1. Bandinha: xilofone, percussão e cantigas ---------- */
+GAMES.banda = { icon:'🎵', color:'#FFE08A', label:'Bandinha', mount(root, ctx){
+  const NOTES = [60,62,64,65,67,69,71,72];
+  const seq = s => s.trim().split(/\s+/).map(x => { const [m, d] = x.split(':'); return [+m, d ? +d : 1]; });
+  const SONGS = {
+    '⭐': seq(`60 60 67 67 69 69 67:2 65 65 64 64 62 62 60:2 67 67 65 65 64 64 62:2 67 67 65 65 64 64 62:2
+              60 60 67 67 69 69 67:2 65 65 64 64 62 62 60:2`),
+    '🐮': seq(`65 65 65 60 62 62 60:2 69 69 67 67 65:3 60 65 65 65 60 62 62 60:2 69 69 67 67 65:4`),
+    '🔔': seq(`60 62 64 60 60 62 64 60 64 65 67:2 64 65 67:2 67:.5 69:.5 67:.5 65:.5 64 60 67:.5 69:.5 67:.5 65:.5 64 60
+              60 55 60:2 60 55 60:2`),
+    '🎂': seq(`67:.75 67:.25 69 67 72 71:2 67:.75 67:.25 69 67 74 72:2 67:.75 67:.25 79 76 72 71 69:2 77:.75 77:.25 76 72 74 72:3`)
+  };
+  const NAMES = {'⭐':'Brilha, brilha, estrelinha','🐮':'Seu Lobato tinha um sítio','🔔':'Frei João','🎂':'Parabéns pra você'};
+  root.innerHTML = '<div class="songs"></div><div class="xylo"></div><div class="pads"></div>';
+  const [songsEl, xylo, padsEl] = root.children;
+
+  const bars = NOTES.map((m, i) => {
+    const b = document.createElement('button');
+    b.className = 'xbar'; b.dataset.i = i;
+    b.style.setProperty('--c', BRIGHT[i]); b.style.setProperty('--i', i);
+    b.setAttribute('aria-label', 'Nota ' + (i + 1));
+    b.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); strike(i); } });
+    xylo.appendChild(b);
+    return b;
+  });
+  function strike(i){ wake(); note(NOTES[i]); flash(bars[i]); }
+  const fingers = new Map();
+  const barAt = (x, y) => { const el = document.elementFromPoint(x, y); return el && el.classList.contains('xbar') ? +el.dataset.i : -1; };
+  xylo.addEventListener('pointerdown', e => { e.preventDefault(); const i = barAt(e.clientX, e.clientY); fingers.set(e.pointerId, i); if(i >= 0) strike(i); });
+  xylo.addEventListener('pointermove', e => {
+    if(!fingers.has(e.pointerId)) return;
+    const i = barAt(e.clientX, e.clientY);
+    if(i !== fingers.get(e.pointerId)){ fingers.set(e.pointerId, i); if(i >= 0) strike(i); }
+  });
+  ['pointerup','pointercancel','pointerleave'].forEach(t => xylo.addEventListener(t, e => fingers.delete(e.pointerId)));
+
+  [['🥁','drum','Tambor'],['🛎️','bell','Sino'],['👏','clap','Palmas']].forEach(([icon, k, name]) => {
+    const p = document.createElement('button');
+    p.className = 'pad'; p.textContent = icon; p.setAttribute('aria-label', name);
+    press(p, () => { sfx[k](); flash(p); });
+    padsEl.appendChild(p);
+  });
+
+  const BEAT = 420;
+  let playing = null, timer = null;
+  function stop(){ clearTimeout(timer); if(playing) playing.classList.remove('on'); playing = null; }
+  Object.keys(SONGS).forEach(icon => {
+    const b = document.createElement('button');
+    b.className = 'song'; b.textContent = icon; b.setAttribute('aria-label', 'Tocar ' + NAMES[icon]);
+    press(b, () => {
+      const was = playing === b;
+      stop(); if(was) return;
+      playing = b; b.classList.add('on');
+      const song = SONGS[icon]; let k = 0;
+      (function step(){
+        if(k >= song.length){ stop(); return; }
+        const [m, d] = song[k++];
+        note(m);
+        const i = NOTES.indexOf(m);
+        if(i >= 0) flash(bars[i], Math.min(300, d * BEAT * 0.7));
+        timer = setTimeout(step, d * BEAT);
+      })();
+    });
+    songsEl.appendChild(b);
+  });
+  ctx.onStop(stop);
+}};
+
+/* ---------- 2. Balões: estourar o que sobe ---------- */
+GAMES.baloes = { icon:'🎈', color:'#BDE8FF', label:'Balões', mount(root, ctx){
+  root.innerHTML = '<div class="air"></div>';
+  const air = root.firstChild;
+  let n = 0;
+  function spawn(){
+    if(air.childElementCount >= 7) return;
+    const c = pick(BRIGHT);
+    const b = document.createElement('button');
+    b.className = 'balloon'; b.setAttribute('aria-label', 'Balão');
+    b.style.left = (Math.random() * 72) + '%';
+    b.style.animationDuration = (7 + Math.random() * 3) + 's';
+    b.innerHTML = `<svg viewBox="0 0 100 115"><path d="M50 84q-8 12 2 28" fill="none" stroke="#22304A" stroke-width="3" stroke-linecap="round"/><polygon points="50,76 43,87 57,87" fill="${c}" stroke="#22304A" stroke-width="4" stroke-linejoin="round"/><ellipse cx="50" cy="41" rx="34" ry="38" fill="${c}" stroke="#22304A" stroke-width="4"/><ellipse cx="38" cy="26" rx="6" ry="10" fill="#fff" opacity=".55" transform="rotate(-25 38 26)"/></svg>`;
+    press(b, () => {
+      if(b.classList.contains('pop')) return;
+      b.classList.add('pop');
+      sfx.pop(); note(PENTA[n++ % PENTA.length], 0.03);
+      ctx.later(() => b.remove(), 220);
+      ctx.later(spawn, 400);
+    });
+    b.addEventListener('animationend', () => b.remove());
+    air.appendChild(b);
+  }
+  [0, 500, 1100].forEach(ms => ctx.later(spawn, ms));
+  ctx.every(spawn, 1300);
+}};
+
+/* ---------- 3. Presentes: abrir e ver quem saiu ---------- */
+GAMES.presentes = { icon:'🎁', color:'#FFC9D6', label:'Presentes', mount(root, ctx){
+  function deal(){
+    root.innerHTML = '<div class="row"></div>';
+    const row = root.firstChild;
+    let open = 0;
+    sample(BICHOS, 3).forEach((animal, i) => {
+      const c = document.createElement('button');
+      c.className = 'card'; c.style.animationDelay = (i * .07) + 's';
+      c.setAttribute('aria-label', 'Presente');
+      c.innerHTML = '<span>🎁</span>';
+      press(c, () => {
+        if(c.classList.contains('open')) return;
+        c.classList.add('open');
+        c.firstChild.textContent = animal;
+        sfx.surprise();
+        if(++open === 3){ ctx.later(() => { sfx.yes(); confetti(16); }, 600); ctx.later(deal, 1900); }
+      });
+      row.appendChild(c);
+    });
+  }
+  deal();
+}};
+
+/* ---------- 4. Pintar: figuras para colorir (a tinta só pega dentro) e folha em branco; cada traço canta ---------- */
+/* Desenha uma figura como combinado com os arquivos de formas: caixa de 0 a 100, y para baixo.
+   As miniaturas usam esta função; a folha grande faz os mesmos passos, separados em camadas. */
+function drawShape(ctx, shape, paint){
+  const outline = new Path2D(shape.outline);
+  ctx.fillStyle = '#FFFFFF'; ctx.fill(outline);                              // papel em branco por dentro
+  if(paint){ ctx.save(); ctx.clip(outline); paint(ctx); ctx.restore(); }     // as cores da criança, recortadas
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#22304A';
+  ctx.lineWidth = 2.2; for(const d of shape.lines || []) ctx.stroke(new Path2D(d));
+  for(const dot of shape.dots || []){
+    ctx.fillStyle = dot.fill === 'ink' ? '#22304A' : dot.fill === 'white' ? '#FFFFFF' : dot.fill;
+    ctx.fill(new Path2D(dot.d));
+  }
+  ctx.lineWidth = 3; ctx.stroke(outline);                                    // contorno por cima de tudo
+}
+function starPath(cx, cy, R, r){
+  let d = '';
+  for(let i = 0; i < 10; i++){
+    const a = Math.PI * (i / 5 - 0.5), q = i % 2 ? r : R;
+    d += (i ? 'L' : 'M') + (cx + q * Math.cos(a)).toFixed(1) + ' ' + (cy + q * Math.sin(a)).toFixed(1);
+  }
+  return d + 'Z';
+}
+const MASK = 128;   // lado da máscara pequena que mede quanto da figura já tem tinta
+/* Figuras de reserva: só entram se os arquivos de formas não chegarem. */
+const SPARE = [
+  { id:'bola', grupo:'objeto', nome:'a bola', outline:'M10 50a40 40 0 1 0 80 0a40 40 0 1 0-80 0Z', lines:['M13 36Q50 64 87 36'], dots:[] },
+  { id:'estrela', grupo:'objeto', nome:'a estrela', outline:starPath(50, 53, 45, 22), lines:['M41 60Q50 68 59 60'],
+    dots:[{ d:'M38 49a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0-6.4 0Z', fill:'ink' }, { d:'M55.6 49a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0-6.4 0Z', fill:'ink' }] },
+  { id:'coracao', grupo:'objeto', nome:'o coração', outline:'M50 88C22 66 8 48 8 31C8 17 19 8 31 8C39 8 46 12 50 20C54 12 61 8 69 8C81 8 92 17 92 31C92 48 78 66 50 88Z', lines:['M21 25Q16 32 19 42'], dots:[] }
+];
+/* Lê window.FORMAS e deixa cada figura pronta para o jogo. Ordem: bicho, objeto, bicho, objeto..., com o cachorrinho na frente. */
+function loadPics(){
+  const seen = new Set(['livre']), animals = [], things = [];
+  for(const s of (Array.isArray(window.FORMAS) ? window.FORMAS : [])){
+    if(!s || typeof s.id !== 'string' || typeof s.outline !== 'string' || seen.has(s.id)) continue;
+    seen.add(s.id); (s.grupo === 'animal' ? animals : things).push(s);
+  }
+  const mixed = [];
+  for(let i = 0; i < Math.max(animals.length, things.length); i++){ if(animals[i]) mixed.push(animals[i]); if(things[i]) mixed.push(things[i]); }
+  const dog = mixed.findIndex(s => s.id === 'cachorro');
+  if(dog > 0) mixed.unshift(mixed.splice(dog, 1)[0]);
+  const cv = document.createElement('canvas'); cv.width = cv.height = MASK;
+  const c = cv.getContext('2d', { willReadFrequently:true });
+  const ink = f => f === 'ink' ? '#22304A' : f === 'white' ? '#FFFFFF' : f;
+  const prep = s => {
+    try{
+      const lines = (Array.isArray(s.lines) ? s.lines : []).filter(d => typeof d === 'string');
+      const dots = (Array.isArray(s.dots) ? s.dots : []).filter(o => o && typeof o.d === 'string' && typeof o.fill === 'string');
+      const path = new Path2D(s.outline);
+      c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, MASK, MASK);
+      c.setTransform(MASK / 100, 0, 0, MASK / 100, 0, 0); c.fill(path);
+      const px = c.getImageData(0, 0, MASK, MASK).data, sil = new Uint8Array(MASK * MASK);
+      let total = 0;
+      for(let i = 0; i < sil.length; i++) if(px[i * 4 + 3] > 127){ sil[i] = 1; total++; }
+      if(total < sil.length * 0.02) return null;   // silhueta vazia ou minúscula: figura com defeito fica de fora
+      return { id:s.id, nome:typeof s.nome === 'string' && s.nome.trim() ? s.nome.trim() : 'o desenho',
+        src:{ outline:s.outline, lines, dots }, path, sil, total,
+        lines:lines.map(d => new Path2D(d)), dots:dots.map(o => ({ path:new Path2D(o.d), fill:ink(o.fill) })) };
+    }catch(e){ return null; }
+  };
+  let pics = mixed.map(prep).filter(Boolean);
+  if(!pics.length) pics = SPARE.map(prep).filter(Boolean);
+  return [{ id:'livre', blank:true }].concat(pics);
+}
+GAMES.pintar = { icon:'🎨', color:'#D9F5C5', label:'Pintar',
+  wait:10000,    // ms de sossego até passar sozinho para a próxima figura (os testes encurtam)
+  pic:null,      // figura aberta agora; vai no retrato da página, para reabrir depois de uma recarga
+  resume:null,   // figura a reabrir na volta de uma recarga
+  praise:0,      // elogio da vez
+  peek:null,     // espiada no estado do jogo, para os testes
+  mount(root, ctx){
+  const me = GAMES.pintar, calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const GOAL = 0.78, EARLY = 0.25;   // com 78% pintado a figura fica pronta sozinha; com 25% a estrela já aceita terminar
+  /* Elogios, cada um com a sua gravação (voz/<figura>-fim1.mp3 ...). O primeiro que ela ouve é o "deu certo". */
+  const PRAISE = [['fim2', 'Deu certo! Você conseguiu pintar {nome}!'], ['fim1', 'Muito bem! Você pintou {nome}!'], ['fim3', 'Que lindo! {Nome} ficou uma beleza! Parabéns!']];
+  const pics = loadPics(), sp = starPath(24, 25.6, 21.5, 10);
+
+  root.innerHTML = `<div class="easel">
+    <div class="sheet">
+      <div class="art"><canvas class="base"></canvas><canvas class="ink" role="img" aria-label="Folha para pintar"></canvas><canvas class="lines"></canvas></div>
+      <p class="caption" role="status" hidden></p>
+      <button class="star" aria-label="Terminar o desenho" hidden><svg viewBox="0 0 48 48" aria-hidden="true"><path d="${sp}"/></svg><svg class="gold" viewBox="0 0 48 48" aria-hidden="true"><path d="${sp}"/></svg></button>
+      <button class="next" aria-label="Próximo desenho" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M12.5 5l7 7-7 7"/></svg></button>
+    </div>
+    <div class="paints" role="group" aria-label="Pincéis e tintas"></div>
+  </div>`;
+  const q = s => root.querySelector(s);
+  const sheet = q('.sheet'), art = q('.art'), base = q('.base'), cv = q('.ink'), over = q('.lines');
+  const caption = q('.caption'), star = q('.star'), next = q('.next'), paints = q('.paints');
+  const g = cv.getContext('2d'), gb = base.getContext('2d'), go = over.getContext('2d');
+  const mask = document.createElement('canvas'); mask.width = mask.height = MASK;
+  const mk = mask.getContext('2d', { willReadFrequently:true });
+  const probe = document.createElement('canvas').getContext('2d');
+
+  let idx = 0, fig = null, box = null, bw = 10;     // figura aberta (null = folha em branco), onde ela fica na folha, largura do pincel
+  let hue = 0, lastColor = BRIGHT[5], last = { x:50, y:50 };
+  let cov = 0, done = false, dirty = false, used = false;
+  let turn = 0, shown = 0, raf = 0, moveOn = 0, saidAt = 0;
+  const fingers = new Map(), kept = new Map();
+
+  /* ----- pincéis: arco-íris (o primeiro, já escolhido), seis tintas e a esponja ----- */
+  const RGB = BRIGHT.map(h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)));
+  function rainbow(t){   // passeia pelas cores da paleta, uma emendando na outra
+    t = ((t % RGB.length) + RGB.length) % RGB.length;
+    const i = Math.floor(t), f = t - i, a = RGB[i], b = RGB[(i + 1) % RGB.length];
+    return 'rgb(' + a.map((v, j) => Math.round(v + (b[j] - v) * f)).join(',') + ')';
+  }
+  const BRUSHES = [
+    { name:'Pincel arco-íris', rainbow:true, look:'conic-gradient(' + BRIGHT.concat(BRIGHT[0]).join(',') + ')' },
+    { name:'Tinta vermelha', color:BRIGHT[0] }, { name:'Tinta laranja', color:BRIGHT[1] }, { name:'Tinta amarela', color:BRIGHT[2] },
+    { name:'Tinta verde', color:BRIGHT[3] }, { name:'Tinta azul', color:BRIGHT[5] }, { name:'Tinta roxa', color:BRIGHT[6] }
+  ];
+  let brush = BRUSHES[0];
+  const pots = BRUSHES.map((b, i) => {
+    const el = document.createElement('button');
+    el.className = 'paint' + (i ? '' : ' sel'); el.style.setProperty('--c', b.look || b.color);
+    el.setAttribute('aria-label', b.name); el.setAttribute('aria-pressed', String(!i));
+    press(el, () => {
+      brush = b;
+      pots.forEach(x => { x.classList.toggle('sel', x === el); x.setAttribute('aria-pressed', String(x === el)); });
+      note(PENTA[i]);
+    });
+    paints.appendChild(el);
+    return el;
+  });
+  const sponge = document.createElement('button');
+  sponge.className = 'paint'; sponge.style.setProperty('--c', '#FFFDF7'); sponge.textContent = '🧽';
+  sponge.setAttribute('aria-label', 'Limpar a folha');
+  press(sponge, () => { wipe(); kept.delete(me.pic); sfx.pop(); flash(sponge); });
+  paints.appendChild(sponge);
+
+  /* ----- miniaturas: a primeira é a folha em branco; as outras são as figuras, desenhadas a partir dos mesmos dados ----- */
+  const bar = document.querySelector('#game .bar');
+  const strip = document.createElement('div');
+  strip.className = 'strip'; strip.setAttribute('role', 'group'); strip.setAttribute('aria-label', 'Escolher o desenho');
+  const thumbs = pics.map((p, i) => {
+    const b = document.createElement('button'), c = document.createElement('canvas'), x = c.getContext('2d');
+    b.className = 'thumb' + (p.blank ? ' blank' : '');
+    b.setAttribute('aria-label', p.blank ? 'Folha em branco para desenhar' : 'Pintar ' + p.nome);
+    b.setAttribute('aria-pressed', 'false');
+    c.width = c.height = 144;
+    try{
+      if(p.blank){   // um rabisco colorido: aqui é para desenhar à vontade
+        const rb = x.createLinearGradient(26, 0, 118, 0);
+        [0, 2, 3, 5, 6].forEach((k, j) => rb.addColorStop(j / 4, BRIGHT[k]));
+        x.setTransform(1.44, 0, 0, 1.44, 0, 0); x.lineCap = x.lineJoin = 'round'; x.lineWidth = 9; x.strokeStyle = rb;
+        x.stroke(new Path2D('M20 62C24 30 36 28 40 52S52 78 58 50S70 26 80 42'));
+      } else { x.setTransform(1.24, 0, 0, 1.24, 10, 10); drawShape(x, p.src); }
+    }catch(e){}
+    b.appendChild(c);
+    b.addEventListener('click', () => {
+      wake(); note(PENTA[i % PENTA.length]); flash(b);
+      if(i !== idx) openPic(i); else if(Date.now() - saidAt > 3000) announce(true);
+    });
+    strip.appendChild(b);
+    return b;
+  });
+  strip.addEventListener('wheel', e => {   // com mouse, a rodinha também passa as miniaturas
+    if(Math.abs(e.deltaY) > Math.abs(e.deltaX)){ strip.scrollLeft += e.deltaY; e.preventDefault(); }
+  }, { passive:false });
+  if(bar){ bar.appendChild(strip); bar.classList.add('picking'); }
+  else { strip.style.flex = 'none'; strip.style.marginLeft = '0'; root.insertBefore(strip, root.firstChild); }
+
+  /* ----- camadas e medidas ----- */
+  function fit(){   // acerta o tamanho das camadas com a folha; a pintura viaja em coordenadas do desenho e não se perde
+    const cw = cv.clientWidth, ch = cv.clientHeight;
+    if(cw < 8 || ch < 8) return;
+    const dpr = Math.min(2, window.devicePixelRatio || 1), w = Math.round(cw * dpr), h = Math.round(ch * dpr);
+    if(box && cv.width === w && cv.height === h) return;
+    const shot = box && used ? crop(1e9) : null;
+    for(const c of [base, cv, over]){ c.width = w; c.height = h; }
+    place();
+    if(shot) paste(shot);
+  }
+  function place(){   // onde o desenho fica: um quadrado no meio da folha, com uns 6% de margem
+    const W = cv.width, H = cv.height, zoom = W / (cv.clientWidth || W);
+    if(!fig) box = { x:0, y:0, s:Math.min(W, H), k:1 };   // folha em branco: a folha toda é papel, em pixels
+    else {
+      let s = Math.round(Math.min(W, H) * 0.88);
+      const x = Math.round((W - s) / 2), floor = Math.round((H + s) / 2);
+      /* A estrela mora no canto de cima, à direita. Se a silhueta encostar nela, o desenho encolhe um pouquinho para longe. */
+      const ex = (star.offsetLeft - 6) * zoom, ey = (star.offsetTop + star.offsetHeight + 8) * zoom;
+      const hits = () => {
+        const i0 = Math.max(0, Math.floor((ex - x) / s * MASK) - 2), j1 = Math.min(MASK - 1, Math.ceil((ey - (floor - s)) / s * MASK) + 2);
+        for(let j = 0; j <= j1; j++) for(let i = i0; i < MASK; i++) if(fig.sil[j * MASK + i]) return true;
+        return false;
+      };
+      for(let n = 0; n < 8 && hits(); n++) s = Math.round(s * 0.96);
+      box = { x, y:floor - s, s, k:s / 100 };
+    }
+    bw = Math.max(22 * zoom, 0.09 * box.s) / box.k;   // pincel: 9% do lado do desenho, nunca menos que 22 px na tela
+    drawBase(); drawLines();
+  }
+  function drawBase(){   // por baixo da tinta: a figura recortada em papel branco, com a sombra dura dos outros recortes
+    gb.setTransform(1, 0, 0, 1, 0, 0); gb.clearRect(0, 0, base.width, base.height);
+    if(!fig) return;
+    gb.setTransform(box.k, 0, 0, box.k, box.x, box.y + 2.2 * box.k);
+    gb.fillStyle = gb.strokeStyle = '#22304A'; gb.lineJoin = 'round'; gb.lineWidth = 3;
+    gb.fill(fig.path); gb.stroke(fig.path);
+    gb.setTransform(box.k, 0, 0, box.k, box.x, box.y);
+    gb.fillStyle = '#FFFFFF'; gb.fill(fig.path);
+  }
+  function drawLines(){   // por cima da tinta: detalhes, olhinhos e contorno, para a figura continuar sempre legível
+    go.setTransform(1, 0, 0, 1, 0, 0); go.clearRect(0, 0, over.width, over.height);
+    if(!fig) return;
+    go.setTransform(box.k, 0, 0, box.k, box.x, box.y);
+    go.lineCap = 'round'; go.lineJoin = 'round'; go.strokeStyle = '#22304A';
+    go.lineWidth = 2.2; for(const p of fig.lines) go.stroke(p);
+    for(const d of fig.dots){ go.fillStyle = d.fill; go.fill(d.path); }
+    go.lineWidth = 3; go.stroke(fig.path);
+  }
+  function crop(limit){   // cópia da pintura, só da região do desenho (na folha em branco, a folha inteira)
+    const r = fig ? [box.x, box.y, box.s, box.s] : [0, 0, cv.width, cv.height];
+    const f = Math.min(1, limit / Math.max(r[2], r[3])), c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(r[2] * f)); c.height = Math.max(1, Math.round(r[3] * f));
+    c.getContext('2d').drawImage(cv, r[0], r[1], r[2], r[3], 0, 0, c.width, c.height);
+    return c;
+  }
+  function paste(shot){   // devolve a pintura para onde o desenho está agora, de novo recortada pela silhueta
+    g.save();
+    if(fig){ g.setTransform(box.k, 0, 0, box.k, box.x, box.y); g.clip(fig.path); g.drawImage(shot, 0, 0, 100, 100); }
+    else { g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(shot, 0, 0, cv.width, cv.height); }
+    g.restore();
+    used = true;
+  }
+
+  /* ----- pintar ----- */
+  function at(e, r){   // onde o dedo está, em unidades do desenho, e em que altura da folha (a altura escolhe a nota)
+    return {
+      x:((e.clientX - r.left) / r.width * cv.width - box.x) / box.k,
+      y:((e.clientY - r.top) / r.height * cv.height - box.y) / box.k,
+      band:Math.max(0, Math.min(7, Math.floor((1 - (e.clientY - r.top) / r.height) * 8)))
+    };
+  }
+  function daub(c, k, x, y, a, b, ink){   // risca de a até b (ou pinga, se for o mesmo ponto), recortado pela silhueta
+    c.save(); c.setTransform(k, 0, 0, k, x, y);
+    if(fig) c.clip(fig.path);
+    c.lineCap = c.lineJoin = 'round'; c.lineWidth = bw; c.strokeStyle = c.fillStyle = ink;
+    c.beginPath();
+    if(a.x === b.x && a.y === b.y){ c.arc(a.x, a.y, bw / 2, 0, 7); c.fill(); }
+    else { c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.stroke(); }
+    c.restore();
+  }
+  function stroke(f, p){   // um pedaço de traço: da última posição do dedo até a nova
+    const span = Math.hypot(p.x - f.x, p.y - f.y);
+    let ink = lastColor = brush.color;
+    if(brush.rainbow){
+      const per = (fig ? 1 : 100 / box.s) / 24;   // a cada 24 unidades de caminho, o arco-íris anda uma cor da paleta
+      const h0 = f.hue, h1 = f.hue = h0 + span * per;
+      ink = lastColor = rainbow(h1);
+      if(span > 0){
+        /* O degradê sobra meia largura para cada lado: as pontas redondas deste pedaço já saem nas cores dos vizinhos, sem emenda. */
+        const e = bw / 2, ux = (p.x - f.x) / span * e, uy = (p.y - f.y) / span * e, ha = h0 - e * per, hb = h1 + e * per;
+        ink = g.createLinearGradient(f.x - ux, f.y - uy, p.x + ux, p.y + uy);
+        ink.addColorStop(0, rainbow(ha)); ink.addColorStop(1, rainbow(hb));
+        for(let n = Math.ceil(ha); n < hb; n++) ink.addColorStop((n - ha) / (hb - ha), rainbow(n));
+      }
+    }
+    daub(g, box.k, box.x, box.y, f, p, ink);
+    if(fig && !done){ daub(mk, MASK / 100, 0, 0, f, p, '#000'); dirty = true; }
+    if(!fig || probe.isPointInPath(fig.path, p.x, p.y)){   // a nota só toca quando a tinta pega: é a dica de que ali dentro pinta
+      if(p.band !== f.band) note(PENTA[p.band]);
+      f.band = p.band; last = { x:p.x, y:p.y };
+    } else f.band = -1;
+    f.x = p.x; f.y = p.y;
+    used = true; moveOn = Date.now() + me.wait;   // pintar adia a troca de figura
+  }
+  cv.addEventListener('pointerdown', e => {
+    if(e.pointerType === 'mouse' && e.button !== 0) return;
+    e.preventDefault(); wake();
+    try{ cv.setPointerCapture(e.pointerId); }catch(err){}   // o traço continua, e termina direito, mesmo se o dedo sair da folha
+    const p = at(e, cv.getBoundingClientRect()), f = { x:p.x, y:p.y, band:-1, hue:hue + fingers.size * 2.5 };
+    fingers.set(e.pointerId, f);
+    stroke(f, p);
+  });
+  cv.addEventListener('pointermove', e => {
+    const f = fingers.get(e.pointerId); if(!f) return;
+    const r = cv.getBoundingClientRect(), all = e.getCoalescedEvents ? e.getCoalescedEvents() : [];
+    for(const x of (all.length ? all : [e])) stroke(f, at(x, r));
+  });
+  ['pointerup','pointercancel','lostpointercapture'].forEach(t => cv.addEventListener(t, e => {
+    const f = fingers.get(e.pointerId); if(!f) return;
+    fingers.delete(e.pointerId);
+    hue = f.hue + 0.6;   // o próximo traço (ou pingo) já vem de outra cor
+    if(dirty) measure();
+    moveOn = Date.now() + me.wait;
+  }));
+
+  /* ----- progresso, festa e troca de figura ----- */
+  function count(){   // quanto da figura já tem tinta, medido na máscara pequena
+    const px = mk.getImageData(0, 0, MASK, MASK).data;
+    let n = 0;
+    for(let i = 0, a = 3; i < fig.sil.length; i++, a += 4) if(fig.sil[i] && px[a] > 127) n++;
+    return n / fig.total;
+  }
+  function measure(){
+    dirty = false;
+    if(!fig || done) return;
+    cov = count();
+    show();
+    if(cov >= GOAL) finish();
+  }
+  function show(){   // a estrela enche de baixo para cima; com 25% ela pulsa: já dá para terminar tocando nela
+    const p = done ? 1 : Math.min(1, cov / GOAL), pct = Math.round(cov * 100);
+    star.style.setProperty('--fill', (p >= 1 ? 100 : p > 0 ? 16 + 78 * p : 0) + '%');   // já começa acima das pontinhas de baixo, para aparecer logo
+    star.classList.toggle('can', !done && cov >= EARLY);
+    star.classList.toggle('full', done);
+    star.setAttribute('aria-label', done ? 'Desenho pronto' : 'Terminar o desenho (' + pct + '% pintado)');
+    star.setAttribute('aria-disabled', String(done || cov < EARLY));
+    sheet.classList.toggle('done', done); sheet.dataset.pct = String(pct);
+  }
+  function replay(el, cls){ el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+  art.addEventListener('animationend', () => art.classList.remove('arrive', 'hop'));
+  function finish(){   // figura pronta: tinta nos cantinhos que faltaram, festa e elogio; ela pode continuar pintando
+    if(!fig || done) return;
+    done = true; cov = 1; dirty = false;
+    flood(lastColor);
+    show();
+    sfx.yes(); confetti(26);
+    if(!calm) replay(art, 'hop');
+    const nome = fig.nome, Nome = nome.charAt(0).toLocaleUpperCase('pt-BR') + nome.slice(1);
+    const [clip, tpl] = PRAISE[me.praise++ % PRAISE.length], id = fig.id;
+    const text = tpl.replace('{nome}', () => nome).replace('{Nome}', () => Nome);
+    caption.textContent = text; caption.hidden = false;
+    moveOn = Date.now() + me.wait;
+    const t = turn;
+    ctx.later(() => { if(t === turn && done) say(text, id + '-' + clip, 'geral-' + clip); }, me.wait < 2000 ? 0 : 420);   // a voz entra logo depois da musiquinha
+    ctx.later(() => { if(t === turn && done) next.hidden = false; }, 900);
+  }
+  function flood(color){   // a última cor dela se espalha por baixo dos traços, a partir do último toque, até não sobrar branco
+    const t = turn, from = last, t0 = performance.now();
+    const pour = r => {
+      g.save(); g.setTransform(box.k, 0, 0, box.k, box.x, box.y); g.clip(fig.path);
+      g.globalCompositeOperation = 'destination-over'; g.fillStyle = color;
+      g.beginPath(); g.arc(from.x, from.y, r, 0, 7); g.fill();
+      g.restore();
+    };
+    if(calm){ pour(300); return; }
+    (function frame(){
+      if(t !== turn || !fig) return;
+      const k = Math.min(1, (performance.now() - t0) / 450);
+      pour(k < 1 ? 150 * k * (2 - k) : 300);
+      if(k < 1) raf = requestAnimationFrame(frame);
+    })();
+  }
+  function wipe(){   // folha limpa: somem a tinta, o progresso e a festa
+    turn++; cancelAnimationFrame(raf);
+    g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height);
+    mk.setTransform(1, 0, 0, 1, 0, 0); mk.clearRect(0, 0, MASK, MASK);
+    cov = 0; done = false; dirty = false; used = false; last = { x:50, y:50 };
+    next.hidden = true; caption.hidden = true; caption.textContent = '';
+    art.classList.remove('hop');
+    show();
+  }
+  function stash(){   // pintura pela metade fica guardada: se ela voltar à figura, continua de onde parou
+    const id = pics[idx].id;
+    if(fig && !done && dirty){ cov = count(); dirty = false; }
+    kept.delete(id);
+    if(done || !(fig ? cov > 0 : used)) return;
+    const m = document.createElement('canvas'); m.width = m.height = MASK;
+    if(fig) m.getContext('2d').drawImage(mask, 0, 0);
+    kept.set(id, { shot:crop(1024), mask:m });
+    if(kept.size > 6) kept.delete(kept.keys().next().value);   // só as últimas, para não pesar na memória
+  }
+  function openPic(i, now){   // abre a figura i (a 0 é a folha em branco); com "now" o nome é dito na hora
+    stash();
+    idx = i; fig = pics[i].blank ? null : pics[i]; me.pic = pics[i].id;
+    wipe();
+    sheet.classList.toggle('pic', !!fig); sheet.dataset.pic = pics[i].id;
+    star.hidden = !fig;
+    place();
+    const old = kept.get(pics[i].id);
+    if(old){
+      kept.delete(pics[i].id); paste(old.shot);
+      if(fig){ mk.drawImage(old.mask, 0, 0); cov = count(); show(); }
+    }
+    thumbs.forEach((b, j) => { b.classList.toggle('sel', j === i); b.setAttribute('aria-pressed', String(j === i)); });
+    const left = thumbs[i].offsetLeft - (strip.clientWidth - thumbs[i].offsetWidth) / 2;   // a miniatura escolhida vem para o meio da tira
+    try{ strip.scrollTo({ left, behavior:calm ? 'auto' : 'smooth' }); }catch(e){ strip.scrollLeft = left; }
+    if(!calm) replay(art, 'arrive');
+    shown++; announce(now);
+  }
+  function announce(now){   // diz o nome da figura; trocas rápidas em sequência só falam a última
+    const n = shown;
+    const speak = () => {
+      if(n !== shown || !fig) return;
+      saidAt = Date.now();
+      say('Vamos pintar ' + fig.nome + '!', fig.id + '-abrir', 'geral-abrir');
+      loadClip(fig.id + '-' + PRAISE[me.praise % PRAISE.length][0]);   // o elogio desta figura já fica pronto para tocar na hora
+    };
+    if(now) speak(); else ctx.later(speak, 380);
+  }
+  function goNext(){ sfx.surprise(); openPic(idx + 1 < pics.length ? idx + 1 : 1, true); }   // depois da última, volta para a primeira figura
+
+  press(star, () => {
+    flash(star);
+    if(dirty) measure();
+    if(!done && cov >= EARLY) finish();
+    else osc('sine', done ? 1568 : 660, 0.14, done ? 0.5 : 0.12);   // só um "tim" de resposta: aqui nada dá errado
+  });
+  press(next, () => { flash(next); goNext(); });
+  ctx.every(() => {
+    if(dirty) measure();                                               // no máximo quatro medidas por segundo
+    if(done && !fingers.size && Date.now() >= moveOn) goNext();        // ficou parada um tempo: vem a próxima figura
+  }, 250);
+
+  const ro = window.ResizeObserver ? new ResizeObserver(() => fit()) : null;
+  if(ro) ro.observe(sheet);
+  addEventListener('resize', fit);
+  ctx.onStop(() => {
+    removeEventListener('resize', fit); if(ro) ro.disconnect();
+    cancelAnimationFrame(raf); hush();
+    strip.remove(); if(bar) bar.classList.remove('picking');
+    me.pic = null; me.peek = null;
+  });
+
+  fit();
+  const want = me.resume; me.resume = null;
+  const first = pics.findIndex(p => p.id === want);
+  openPic(first >= 0 ? first : 1, true);
+  me.peek = () => ({ pic:me.pic, idx, count:pics.length, box:{ x:box.x, y:box.y, s:box.s, k:box.k }, w:cv.width, h:cv.height, bw, cov, done, brush:brush.name, kept:kept.size });
+}};
+
+/* ---------- 5. Igual: achar o par da figura de cima ---------- */
+GAMES.igual = { icon:'🐥', color:'#FFE0B5', label:'Achar o igual', mount(root, ctx){
+  let streak = 0, last = null;
+  function deal(){
+    root.innerHTML = '<div class="goal"><span></span></div><div class="row"></div>';
+    const goal = root.firstChild, row = root.lastChild;
+    const pool = Math.random() < .7 ? BICHOS : FRUTAS;
+    const opts = sample(pool, streak >= 3 ? 3 : 2);
+    let target = pick(opts);
+    if(target === last) target = opts.find(o => o !== last) || target;
+    last = target;
+    goal.firstChild.textContent = target;
+    let done = false;
+    opts.forEach((o, i) => {
+      const c = document.createElement('button');
+      c.className = 'card'; c.style.animationDelay = (i * .07) + 's';
+      c.setAttribute('aria-label', 'Figura ' + (i + 1));
+      c.innerHTML = `<span>${o}</span>`;
+      press(c, () => {
+        if(done || c.classList.contains('no')) return;
+        if(o === target){
+          done = true; streak++;
+          c.classList.add('yes'); goal.classList.add('yes');
+          sfx.yes(); confetti(16);
+          ctx.later(deal, 1500);
+        } else { streak = 0; c.classList.add('no'); sfx.no(); }
+      });
+      row.appendChild(c);
+    });
+  }
+  deal();
+}};
+
+/* ---------- 6. Fogos: cada toque no céu explode em cores ---------- */
+GAMES.fogos = { icon:'🎆', color:'#C9C5F5', label:'Fogos', mount(root, ctx){
+  root.innerHTML = '<div class="sheet night"><canvas aria-label="Céu para soltar fogos"></canvas></div>';
+  const cv = root.querySelector('canvas'), g = cv.getContext('2d');
+  let dpr = fitCanvas(cv), parts = [], raf = 0, lastTouch = 0;
+  const onResize = () => { dpr = fitCanvas(cv); };
+  addEventListener('resize', onResize);
+  function burst(x, y){
+    const c = pick(BRIGHT), c2 = pick(BRIGHT);
+    for(let i = 0; i < 46; i++){
+      const a = Math.random() * 6.283, s = (1.5 + Math.random() * 5) * dpr;
+      parts.push({ x, y, vx:Math.cos(a) * s, vy:Math.sin(a) * s, life:1, c: i % 3 ? c : c2 });
+    }
+  }
+  cv.addEventListener('pointerdown', e => {
+    e.preventDefault(); wake();
+    const r = cv.getBoundingClientRect();
+    burst((e.clientX - r.left) * dpr, (e.clientY - r.top) * dpr);
+    sfx.boom(); note(pick(PENTA) + 12, 0.12);
+    lastTouch = Date.now();
+  });
+  ctx.every(() => { if(Date.now() - lastTouch > 2500) burst(cv.width * (.2 + Math.random() * .6), cv.height * (.2 + Math.random() * .4)); }, 2200);
+  (function loop(){
+    raf = requestAnimationFrame(loop);
+    g.fillStyle = 'rgba(20,26,48,.22)'; g.fillRect(0, 0, cv.width, cv.height);
+    parts = parts.filter(p => p.life > 0);
+    for(const p of parts){
+      p.x += p.vx; p.y += p.vy; p.vy += 0.07 * dpr; p.vx *= .985; p.vy *= .985; p.life -= .014;
+      g.globalAlpha = Math.max(0, p.life); g.fillStyle = p.c;
+      g.beginPath(); g.arc(p.x, p.y, 3.2 * dpr, 0, 7); g.fill();
+    }
+    g.globalAlpha = 1;
+  })();
+  ctx.onStop(() => { cancelAnimationFrame(raf); removeEventListener('resize', onResize); });
+}};
+
+/* =====================================================================
+   Início e troca de jogo
+   ===================================================================== */
+const $ = id => document.getElementById(id);
+let current = null, cleanup = [];
+function open(id){
+  cleanup.forEach(fn => { try{ fn(); }catch(e){} });
+  cleanup = [];
+  $('root').innerHTML = '';
+  current = GAMES[id] ? id : null;
+  $('home').hidden = !!current;
+  $('game').hidden = !current;
+  if(!current) return;
+  const ctx = {
+    later(fn, ms){ const t = setTimeout(fn, ms); cleanup.push(() => clearTimeout(t)); },
+    every(fn, ms){ const t = setInterval(fn, ms); cleanup.push(() => clearInterval(t)); },
+    onStop(fn){ cleanup.push(fn); }
+  };
+  GAMES[current].mount($('root'), ctx);
+}
+/* Sozinha na janela = site próprio ou aplicativo instalado (e não dentro do Claude).
+   Só aí valem: o "voltar" do aparelho, o botão de instalar e o funcionamento sem internet. */
+let alone = false;
+try{ alone = window.top === window.self; }catch(e){}
+function enter(id){   // abre um jogo; no site próprio, o "voltar" do celular traz de volta para o início em vez de fechar tudo
+  open(id);
+  if(alone && current){ try{ history.pushState({ game:current }, ''); }catch(e){} }
+}
+function leave(){
+  if(alone){ try{ if(history.state && history.state.game){ history.back(); return; } }catch(e){} }
+  open(null);
+}
+if(alone){
+  try{ if(history.state && history.state.game) history.replaceState(null, ''); }catch(e){}   // página recarregada no meio de um jogo: começa do início
+  addEventListener('popstate', () => { if(current) open(null); });
+}
+Object.keys(GAMES).forEach(id => {
+  const t = document.createElement('button');
+  t.className = 'tile'; t.style.setProperty('--c', GAMES[id].color);
+  t.setAttribute('aria-label', GAMES[id].label);
+  t.innerHTML = `<span>${GAMES[id].icon}</span>`;
+  t.addEventListener('click', () => { wake(); note(72); enter(id); });
+  $('tiles').appendChild(t);
+});
+$('back').addEventListener('click', () => { wake(); note(60); leave(); });
+document.addEventListener('contextmenu', e => e.preventDefault());
+document.addEventListener('gesturestart', e => e.preventDefault());
+
+/* ----- Instalar no celular: coisa de adulto. É preciso segurar o botão; um toque rápido só mostra a dica. ----- */
+(function(){
+  const row = $('grown'), chip = $('install'), tip = $('installtip'), how = $('howto');
+  if(!alone || !row || !chip) return;
+  const mq = q => { try{ return matchMedia(q).matches; }catch(e){ return false; } };
+  const installed = () => mq('(display-mode: standalone)') || mq('(display-mode: fullscreen)') || navigator.standalone === true;
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const HOLD = 700;
+  let offer = null, t0 = 0, tipTimer = 0;
+  const refresh = () => { row.hidden = installed() || !(offer || ios); };
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); offer = e; refresh(); });   // Android e computador: o navegador avisa que dá para instalar
+  addEventListener('appinstalled', () => { offer = null; row.hidden = true; });
+  function go(){
+    tip.hidden = true;
+    if(offer){ const o = offer; offer = null; refresh(); try{ o.prompt(); }catch(e){} return; }
+    if(ios) how.hidden = false;   // o iPhone não deixa o site abrir a instalação: mostramos o caminho
+  }
+  chip.addEventListener('pointerdown', e => {
+    t0 = performance.now(); chip.classList.add('holding');
+    try{ chip.setPointerCapture(e.pointerId); }catch(err){}
+  });
+  ['pointerup','pointercancel'].forEach(t => chip.addEventListener(t, e => {
+    if(!t0) return;
+    const held = performance.now() - t0; t0 = 0; chip.classList.remove('holding');
+    if(e.type !== 'pointerup') return;
+    if(held >= HOLD) go();   // soltar depois de segurar: é no soltar que o navegador aceita abrir a instalação
+    else { tip.hidden = false; clearTimeout(tipTimer); tipTimer = setTimeout(() => { tip.hidden = true; }, 2600); }
+  }));
+  chip.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); go(); } });
+  how.addEventListener('click', () => { how.hidden = true; });
+  refresh();
+})();
+
+/* ----- Sem internet: no site próprio, um ajudante guarda o jogo (e depois as falas) no aparelho. ----- */
+(function(){
+  if(!alone || !('serviceWorker' in navigator) || !/^https?:$/.test(location.protocol)) return;
+  addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(reg => {
+      setTimeout(() => { try{ reg.active && reg.active.postMessage({ tipo:'aquecer' }); }catch(e){} }, 2500);
+    }).catch(() => {});
+  });
+})();
+
+/* Mantém o jogo aberto (e, no Pintar, a figura que estava na folha) quando a página é atualizada. */
+const hot = window.claude && window.claude.hot;
+function start(d){ if(d && d.game){ GAMES.pintar.resume = d.pic || null; open(d.game); } }
+if(hot && hot.snapshot) hot.snapshot(() => ({ game: current, pic: GAMES.pintar.pic }));
+if(hot && hot.ready) hot.ready(start); else start((hot && hot.data) || {});
+</script>
+</body>
+</html>
