@@ -4,7 +4,6 @@
   "description": "Joguinhos de tocar, pintar e fazer música para crianças pequenas. Sem texto para a criança, sem anúncios, sem cadastro.",
   "lang": "pt-BR",
   "dir": "ltr",
-  "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
